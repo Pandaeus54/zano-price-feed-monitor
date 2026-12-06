@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zano Price-Feed Monitor - report</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2em auto; padding: 0 1em; color: #222; }
+h1 { font-size: 1.6em; } h2 { font-size: 1.2em; margin-top: 1.5em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+.alert { padding: 0.5em 0.8em; border-left: 4px solid #888; background: #f5f5f5; }
+.alert.alert { border-color: #b3261e; background: #fdecea; }
+.alert.ok { border-color: #2e7d32; background: #e8f5e9; }
+.big { font-size: 2em; font-weight: bold; }
+.muted { color: #555; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>Zano Price-Feed and Oracle Consistency Monitor 0.1.0</h1>
+<p class="muted">Community monitoring tool. Not affiliated with Zano, ZanoStats,
+Freedom Dollar, Trade, CoinGecko, or FreedomSwap. Data sources are public
+feeds, no API key, no wallet, no sign-in. Report generated 2026-12-06T07:07:57Z from 3 round(s).</p>
+<h2>Latest round (2026-12-06T07:07:47Z)</h2>
+<p><span class="big">27.79%</span> core divergence (CoinGecko $2.520 vs ZanoStats headline $1.972, 9 live points)</p>
+<p class="alert alert">ALERT: core divergence 27.79% is over 5% (CoinGecko $2.520 vs ZanoStats headline $1.972)</p>
+<h2>Core divergence trend</h2>
+<svg width="760" height="220" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="182.8" x2="750" y2="182.8" stroke="#888" stroke-dasharray="4 3"/><text x="42" y="178.8" font-size="10" fill="#888">alert level 5%</text><polyline points="40.0,17.2 346.0,17.7 652.0,19.1" fill="none" stroke="#b3541e" stroke-width="2"/><circle cx="40.0" cy="17.2" r="3" fill="#b3541e"/><circle cx="346.0" cy="17.7" r="3" fill="#b3541e"/><circle cx="652.0" cy="19.1" r="3" fill="#b3541e"/><text x="40.0" y="9.2" font-size="10" fill="#555">28.0%</text><text x="346.0" y="9.7" font-size="10" fill="#555">28.0%</text><text x="652.0" y="11.1" font-size="10" fill="#555">27.8%</text><text x="40" y="216" font-size="10" fill="#555">2026-12-06</text><text x="750" y="216" font-size="10" fill="#555" text-anchor="end">2026-12-06</text></svg>
+<h2>Latest feed values</h2>
+<table>
+<tr><th>Feed</th><th>Price</th><th>Source timestamp</th><th>Age</th><th>Status</th></tr>
+<tr><td>dashboard</td><td>$2.519</td><td>2026-12-06T07:06:13Z</td><td>94 s</td><td>live</td></tr><tr><td>ZanoStats headline</td><td>$1.972</td><td>2026-12-06T07:07:50Z</td><td>-3 s</td><td>live</td></tr><tr><td>exchange:hotcoin</td><td>$2.640</td><td>2026-12-06T07:02:50Z</td><td>297 s</td><td>live</td></tr><tr><td>exchange:xt</td><td>$2.450</td><td>2026-12-06T07:02:50Z</td><td>297 s</td><td>live</td></tr><tr><td>exchange:biconomy</td><td>$2.490</td><td>2026-12-06T07:02:50Z</td><td>297 s</td><td>live</td></tr><tr><td>Trade-implied (pair 643)</td><td>$2.418</td><td>2026-12-06T07:05:20Z</td><td>147 s</td><td>live</td></tr><tr><td>CoinGecko</td><td>$2.520</td><td>none (fetch time only)</td><td>-</td><td>live</td></tr><tr><td>FreedomSwap zanoPrice</td><td>$2.520</td><td>none (fetch time only)</td><td>-</td><td>live</td></tr><tr><td>FreedomSwap bestAsk</td><td>$1.977</td><td>none (fetch time only)</td><td>-</td><td>live</td></tr>
+</table>
+<h2>History</h2>
+<table>
+<tr><th>Fetched (UTC)</th><th>Divergence</th><th>Max</th><th>Min</th>
+<th>Feeds OK</th><th>Alerts</th></tr>
+<tr><td>2026-12-06T07:07:47Z</td><td>27.79%</td><td>$2.520</td><td>$1.972</td><td>8/8</td><td>core divergence 27.79% is over 5% (CoinGecko $2.520 vs ZanoStats headline $1.972)</td></tr><tr><td>2026-12-06T07:05:06Z</td><td>27.98%</td><td>$2.520</td><td>$1.969</td><td>8/8</td><td>core divergence 27.98% is over 5% (dashboard $2.520 vs ZanoStats headline $1.969)</td></tr><tr><td>2026-12-06T07:04:10Z</td><td>28.05%</td><td>$2.520</td><td>$1.968</td><td>8/8</td><td>core divergence 28.05% is over 5% (dashboard $2.520 vs ZanoStats headline $1.968)</td></tr>
+</table>
+<p>Dashboard ZANO price change since first round: -0.04% (since 2026-12-06T07:04:10Z, computed from this monitor's own history).</p>
+<h2>How divergence is computed</h2>
+<p>Core divergence = (max - min) / min over live, non-stale core ZANO/USD points:
+dashboard price, ZanoStats headline, Trade-implied (1 / pair 643 rate,
+assuming fUSD = $1), CoinGecko, and FreedomSwap zanoPrice and bestAsk as
+separate points. Per-exchange points extend the full range, not the core.
+STALE points are excluded and never trigger an alert. Alert when core
+divergence is over 5% or a feed value is stale over 1 hour. Price change
+over time is computed from this monitor's own history, never from the
+ZanoStats usd_24h_change field.</p>
+<p class="muted">Nothing here is financial advice. Dashboard "Last updated" is
+read as UTC; the page states no time zone. See README.md and VERIFIKASI.md.</p>
+</body>
+</html>
